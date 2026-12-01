@@ -15,3 +15,8 @@ A simple and responsive web application that allows users to add, view, search, 
 - [CommunicationLog](docs/communicationlog.pdf)
 - [Mobile Wireframes](docs/mobile-wireframes-Figma.pdf)
 - [Desktop Wireframes](docs/desktop-wireframes-Figma.pdf)
+
+## Milestone 3 – Prototype Development
+
+- [Website](https://venbadr.github.io/mtm6302-final-badrhannaoui/)
+- [Progress Note](docs/progress-note.md)
