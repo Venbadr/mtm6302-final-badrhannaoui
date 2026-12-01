@@ -1,0 +1,289 @@
+/* Variables */
+:root {
+  --green: #23473a;
+  --green-dark: #17332a;
+  --background: #f6f8f6;
+  --white: #ffffff;
+  --light-green: #edf2ee;
+  --border: #d3ddd6;
+  --text: #1e2a25;
+  --muted: #5c6b63;
+  --error: #8a3a2e;
+}
+
+/* General styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--background);
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+/* Header */
+.site-header {
+  max-width: 1120px;
+  width: 90%;
+  margin: 20px auto;
+  padding: 25px 15px;
+  background-color: var(--green);
+  color: var(--white);
+  text-align: center;
+  border-radius: 6px;
+}
+
+.site-header h1 {
+  font-size: 32px;
+}
+
+.site-header p {
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+/* Main layout */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 90%;
+  max-width: 1120px;
+  margin: 20px auto;
+  align-items: start;
+}
+
+.panel {
+  background-color: var(--white);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.panel h2 {
+  color: var(--green);
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Recipe form */
+.field {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--green);
+}
+
+.is-invalid {
+  border-color: var(--error);
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--green);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--green-dark);
+}
+
+.btn-secondary,
+.btn-view,
+.btn-delete {
+  background-color: var(--white);
+  color: var(--green);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover,
+.btn-view:hover,
+.btn-delete:hover {
+  background-color: var(--light-green);
+}
+
+.btn-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-delete {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+/* Success and error messages */
+.message {
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.message-error {
+  background-color: #f8eeec;
+  color: var(--error);
+  border-left: 4px solid var(--error);
+}
+
+.message-success {
+  background-color: var(--light-green);
+  color: var(--green);
+  border-left: 4px solid var(--green);
+}
+
+/* Empty and search states */
+.state-box {
+  padding: 30px 15px;
+  margin-bottom: 15px;
+  background-color: var(--light-green);
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+.state-title {
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+/* Recipe list */
+.recipe-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recipe-card {
+  background-color: var(--light-green);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.recipe-title {
+  font-size: 18px;
+  overflow-wrap: break-word;
+}
+
+/* Recipe details */
+.details {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.details h4 {
+  color: var(--green);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.details ul,
+.details ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.list-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+/* Accessibility */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+/* keyboard focus accesibility */
+input:focus,
+textarea:focus,
+button:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Tablet and desktop */
+@media screen and (min-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px) {
+  .site-header h1 {
+    font-size: 24px;
+  }
+
+  .site-header p {
+    font-size: 14px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+}

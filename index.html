@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Recipe Organizer</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <h1>Personal Recipe Organizer</h1>
+    <p>Your favourite recipes will be organized here</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- Add Recipe -->
+    <section class="panel">
+      <h2>Add Recipe</h2>
+
+      <form class="js-recipe-form" novalidate>
+
+        <!-- Form messages -->
+        <p class="message message-error js-form-error" role="alert" hidden>
+          Please fill in all fields.
+        </p>
+
+        <p class="message message-success js-form-success" role="status" hidden>
+          Recipe added.
+        </p>
+
+        <div class="field">
+          <label for="recipe-name">Recipe Name</label>
+          <input type="text" id="recipe-name" class="js-name-input">
+        </div>
+
+        <div class="field">
+          <label for="recipe-ingredients">Ingredients</label>
+          <textarea id="recipe-ingredients" class="js-ingredients-input" rows="4"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="recipe-preparation">Preparation</label>
+          <textarea id="recipe-preparation" class="js-preparation-input" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Add Recipe
+        </button>
+
+      </form>
+    </section>
+
+    <!-- My Recipes -->
+    <section class="panel">
+      <h2>My Recipes</h2>
+
+      <!-- Search -->
+      <div class="field">
+        <label for="recipe-search" class="visually-hidden">
+          Search for recipes
+        </label>
+
+        <input type="search" id="recipe-search" class="js-search-input" placeholder="Search for Recipes...">
+      </div>
+
+      <!-- Empty recipes -->
+      <div class="state-box js-empty-state" hidden>
+        <p class="state-title">No Recipe Yet</p>
+        <p>Add your first recipe to get started</p>
+      </div>
+
+      <!-- No search results -->
+      <div class="state-box js-no-results" hidden>
+        <p class="state-title">No Recipe Found</p>
+      </div>
+
+      <!-- Recipe list -->
+      <ul class="recipe-list js-recipe-list">
+
+        <!-- Chicken Soup -->
+        <li class="recipe-card js-recipe-card" data-id="1">
+
+          <div class="card-top">
+            <h3 class="recipe-title">Chicken Soup</h3>
+
+            <button type="button" class="btn btn-delete js-delete-btn" data-action="delete">
+              Delete
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-view js-view-btn" data-action="view" aria-expanded="false">
+            View Recipe <span class="chevron" aria-hidden="true">▼</span>
+          </button>
+
+          <div class="details js-details" hidden>
+
+            <h4>Ingredients:</h4>
+            <ul>
+              <li>Chicken</li>
+              <li>Water</li>
+              <li>Vegetables</li>
+            </ul>
+
+            <h4>Preparation:</h4>
+            <ol>
+              <li>Cook chicken and add water and vegetables</li>
+              <li>Let water boil, add chicken and vegetables</li>
+              <li>Wait and serve</li>
+            </ol>
+
+          </div>
+        </li>
+
+        <!-- Rice Beef -->
+        <li class="recipe-card js-recipe-card" data-id="2">
+
+          <div class="card-top">
+            <h3 class="recipe-title">Rice Beef</h3>
+
+            <button type="button" class="btn btn-delete js-delete-btn" data-action="delete">
+              Delete
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-view js-view-btn" data-action="view" aria-expanded="false">
+            View Recipe <span class="chevron" aria-hidden="true">▼</span>
+          </button>
+
+          <div class="details js-details" hidden>
+
+            <h4>Ingredients:</h4>
+            <ul>
+              <li>Beef</li>
+              <li>Rice</li>
+              <li>Soy sauce</li>
+            </ul>
+
+            <h4>Preparation:</h4>
+            <ol>
+              <li>Sear the beef</li>
+              <li>Add rice and soy sauce</li>
+              <li>Simmer until the rice is cooked</li>
+            </ol>
+
+          </div>
+        </li>
+
+        <!-- Pasta Alfredo -->
+        <li class="recipe-card js-recipe-card" data-id="3">
+
+          <div class="card-top">
+            <h3 class="recipe-title">Pasta Alfredo</h3>
+
+            <button type="button" class="btn btn-delete js-delete-btn" data-action="delete">
+              Delete
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-view js-view-btn" data-action="view" aria-expanded="false">
+            View Recipe <span class="chevron" aria-hidden="true">▼</span>
+          </button>
+
+          <div class="details js-details" hidden>
+
+            <h4>Ingredients:</h4>
+            <ul>
+              <li>Pasta</li>
+              <li>Butter</li>
+              <li>Cream</li>
+              <li>Parmesan</li>
+            </ul>
+
+            <h4>Preparation:</h4>
+            <ol>
+              <li>Boil the pasta</li>
+              <li>Melt butter and cream, stir in parmesan</li>
+              <li>Toss the pasta in the sauce</li>
+            </ol>
+
+          </div>
+        </li>
+
+      </ul>
+
+      <!-- Clear recipes -->
+      <div class="list-actions">
+        <button type="button" class="btn btn-secondary js-clear-btn">
+          Clear all recipes
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
